@@ -223,46 +223,33 @@ public final class Constants {
   }
 
   public static class MotorConstants {
-    public static final int kTurretYawMotorID = 12;
-    // top
-    public static final int kShooterMotorTopID = 13;
-    // bottom
-    public static final int kShooterMotorBottomID = 14;
-    public static final int kTurretEncoderID = 15;
-    public static final int kTurretHoodID = 16;
-    public static final int kTurretHoodEncoderID = 17;
 
-    public static final int kIntakeMotorID = 20;
-    public static final int kIntakeDeployMotorID = 21;
-    public static final int kIndexerMotorID = 22;
-    public static final int kKickerMotorID = 23;
-  }
+    public static class TurretConstants {
+      public static final double kTurretMinAngleDegrees = -110.0;
+      public static final double kTurretMaxAngleDegrees = 110.0;
+      // Preserve the previous manual-control margin inside the end positions.
+      public static final double kTurretManualMinAngleDegrees = -102.0;
+      public static final double kTurretManualMaxAngleDegrees = 102.0;
+      public static final double kHoodManualSpeed = 0.1;
+      public static final double kHoodEncoderZeroRotations = 0.8496;
+      public static final double kHoodMinPositionRotations = 0.012;
+      public static final double kHoodMaxPositionRotations = 0.673;
+      public static final double kHoodEncoderDiscontinuityPointRotations = 0.83;
+      // ((kHoodMinPositionRotations + kHoodMaxPositionRotations) / 2.0) + 0.5;
+      public static final double kTurretTransformMetersX = 0.1524;
+      public static final double kTurretTransformIMetersY = 0.0635;
+      public static final Transform2d ROBOT_TO_TURRET_BASE = new Transform2d(
+          new Translation2d(-0.1524, 0.0635),
+          new Rotation2d(Math.PI));
+    }
 
-  public static class TurretConstants {
-    public static final double kTurretMinAngleDegrees = -110.0;
-    public static final double kTurretMaxAngleDegrees = 110.0;
-    // Preserve the previous manual-control margin inside the end positions.
-    public static final double kTurretManualMinAngleDegrees = -102.0;
-    public static final double kTurretManualMaxAngleDegrees = 102.0;
-    public static final double kHoodManualSpeed = 0.1;
-    public static final double kHoodEncoderZeroRotations = 0.8496;
-    public static final double kHoodMinPositionRotations = 0.012;
-    public static final double kHoodMaxPositionRotations = 0.673;
-    public static final double kHoodEncoderDiscontinuityPointRotations = 0.83;
-        // ((kHoodMinPositionRotations + kHoodMaxPositionRotations) / 2.0) + 0.5;
-    public static final double kTurretTransformMetersX = 0.1524;
-    public static final double kTurretTransformIMetersY = 0.0635;
-    public static final Transform2d ROBOT_TO_TURRET_BASE = new Transform2d(
-        new Translation2d(-0.1524, 0.0635),
-        new Rotation2d(Math.PI));
-  }
+    public static class IntakeConstants {
+      public static final double kDEPLOYSTALLCURRENT = 80;
+    }
 
-  public static class IntakeConstants {
-    public static final double kDEPLOYSTALLCURRENT = 80;
-  }
-
-  public static class ClimberConstants {
-    public static final int kHopperMotorID2 = 25;
-    public static final int kClimberLimitSwitchID = 4;
+    public static class ClimberConstants {
+      public static final int kHopperMotorID2 = 25;
+      public static final int kClimberLimitSwitchID = 4;
+    }
   }
 }

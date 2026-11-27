@@ -20,13 +20,8 @@ import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj.util.Color;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import frc.robot.Constants.TurretConstants;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
-import frc.robot.subsystems.turret.Flywheel;
-import frc.robot.subsystems.turret.Hood;
-import frc.robot.subsystems.turret.Turret;
 import frc.robot.subsystems.vision.Vision;
-import frc.robot.utility.RangeFinder;
 
 /**
  * Singleton state machine that tracks robot state, pose, and field zone.
@@ -52,22 +47,7 @@ public final class RobotStateMachine {
     private Color redColor = new Color(191, 0, 0);
     private Color greenColor = new Color(0, 191, 0);
 
-    private Pose2d turretPose = new Pose2d();
-
-    private Vision m_vision;
-    private Flywheel m_Flywheel;
-    private Turret m_Turret;
-    private Hood m_hood;
-
     public static Pose3d Tag_POSE2D;
-
-    public static Pose2d HubPose;
-
-    private Pose2d targetPose = new Pose2d();
-
-    private final Field2d aimTargetField = new Field2d();
-
-    private ShotSolution shotSolution = ShotSolution.empty();
 
     private Pose2d pose = new Pose2d();
     private FieldZone currentZone = FieldZone.ALLIANCE;
@@ -99,19 +79,8 @@ public final class RobotStateMachine {
 
         exampleColor = whiteColor;
 
-        m_Flywheel = new Flywheel(this);
-        m_Turret = new Turret(this);
-        m_hood = new Hood(this);
-
         SmartDashboard.putString("RobotState", state.toString());
         SmartDashboard.putString("FieldZone", currentZone.toString());
-    }
-
-    public Flywheel getFlywheel() {
-        return m_Flywheel;
-    }
-    public Hood getHood() {
-        return m_hood;
     }
 
     public CommandXboxController getDriver() {
@@ -120,10 +89,6 @@ public final class RobotStateMachine {
 
     public XboxController getGunner() {
         return m_gunner;
-    }
-
-    public double getConvertedTurretPosition() {
-        return m_Turret.getConvertedTurretPosition();
     }
 
     // 1.926m, Y: 1.524m Blue Allience Target Right
@@ -145,53 +110,21 @@ public final class RobotStateMachine {
      * Updates pose, field zone, and publishes telemetry.
      */
     public void periodic() {
-        reqShooterSpeed = m_Flywheel.getReqSpeed();
-        shooterSpeed = m_Flywheel.getSpeed();
         SmartDashboard.putBoolean("Driver Connected", joystick.isConnected());
         SmartDashboard.putBoolean("Gunner Connected", m_gunner.isConnected());
         SmartDashboard.putBoolean("ductTapeCorrections", ductTapeCorrection);
         gameData = DriverStation.getGameSpecificMessage();
         alliance = getAlliance();
         checkAlliance();
-        refreshPoseFromVision();
         currentZone = checkZone();
         posePublisher.set(pose);
 
-        // 1. Get the turret's base position on the field
-        Pose2d turretBase = pose.transformBy(TurretConstants.ROBOT_TO_TURRET_BASE);
-
-        // 2. Combine the robot's heading and turret's relative rotation
-        Rotation2d finalRotation = turretBase.getRotation().plus(
-                Rotation2d.fromDegrees(m_Turret.getConvertedTurretPosition()));
-
-        // 3. Create the final pose using the base translation and the summed rotation
-        turretPose = new Pose2d(turretBase.getTranslation(), finalRotation);
-
-        // turretPose = pose.transformBy(TurretConstants.ROBOT_TO_TURRET_BASE)
-        // .plus(new Transform2d(0, 0,
-        // Rotation2d.fromDegrees(m_Turret.getConvertedTurretPosition())));
-
-        turretPosePublisher.set(turretPose);
         SmartDashboard.putString("Yall we're switching", exampleColor.toHexString());
         newPostedValue();
         SmartDashboard.putString("RobotState", state.toString());
         SmartDashboard.putString("FieldZone", currentZone.toString());
         SmartDashboard.putBoolean("IsActive", isActive());
         SmartDashboard.putNumber("Match Time", DriverStation.getMatchTime());
-        SmartDashboard.putNumber("distToTag2", distToTag());
-        SmartDashboard.putBoolean("isFacing", isFacingHub());
-        updateTargetPose();
-
-        aimTargetField.getObject("Hub").setPose(HubPose);
-        aimTargetField.getObject("Motion Compensated Hub").setPose(targetPose);
-
-        SmartDashboard.putNumber("Hub X (m)", HubPose.getX());
-        SmartDashboard.putNumber("Hub Y (m)", HubPose.getY());
-        SmartDashboard.putNumber("Hub Heading (deg)", HubPose.getRotation().getDegrees());
-        SmartDashboard.putNumber("Motion Compensated Hub X (m)", targetPose.getX());
-        SmartDashboard.putNumber("Motion Compensated Hub Y (m)", targetPose.getY());
-        SmartDashboard.putNumber("Motion Compensated Hub Heading (deg)",
-                targetPose.getRotation().getDegrees());
     }
 
     private void newPostedValue() {
@@ -224,23 +157,6 @@ public final class RobotStateMachine {
             Tag_POSE2D = Constants.APRIL_TAG_FIELD_LAYOUT.getTagPose(20).get();
             // allianceMulti = -1;
         }
-        HubPose = Tag_POSE2D.toPose2d().transformBy(
-                new Transform2d(Distance.ofRelativeUnits(-0.5842, Meter),
-                        Distance.ofBaseUnits(0, Meter),
-                        new Rotation2d()));
-    }
-
-    public Pose2d getHubPose() {
-        return HubPose;
-    }
-
-    public Pose2d getTurretPose() {
-        return turretPose;
-    }
-
-    public Pose2d getTargetPose() {
-        updateTargetPose();
-        return targetPose;
     }
 
     /**
@@ -248,74 +164,8 @@ public final class RobotStateMachine {
      *
      * @return the latest shot solution
      */
-    public ShotSolution getShotSolution() {
-        updateTargetPose();
-        return shotSolution;
-    }
 
-    public void updateTargetPose() {
-        ChassisSpeeds speeds = getFieldSpeeds();
-        Optional<Pose2d> bestPose = getBestPoseTarget();
-
-        if (speeds == null || bestPose.isEmpty()) {
-            return;
-        }
-
-        SmartDashboard.putNumber("VelX", speeds.vxMetersPerSecond);
-        SmartDashboard.putNumber("VelY", speeds.vyMetersPerSecond);
-
-        Pose2d best = bestPose.get();
-        Translation2d targetVector = best.getTranslation().minus(getTurretPose().getTranslation());
-        double distance = targetVector.getNorm();
-        if (distance < 1e-9) {
-            return;
-        }
-
-        Translation2d turretVelocity = getTurretFieldVelocity(speeds);
-        Translation2d unitVectorToTarget = targetVector.div(distance);
-        double radialVelocity = turretVelocity.getX() * unitVectorToTarget.getX()
-                + turretVelocity.getY() * unitVectorToTarget.getY();
-
-        // Solve the range/TOF coupling iteratively. Positive radial velocity means
-        // the turret is moving toward the target, so the effective stationary-shot
-        // distance is shorter. Lateral velocity is left for turret aiming.
-        double effectiveDistance = distance;
-        double tof = getTOF(distance);
-        for (int i = 0; i < 20; i++) {
-            tof = getTOF(effectiveDistance);
-            effectiveDistance = Math.max(0.0, distance - radialVelocity * tof);
-        }
-        double hoodRotation = RangeFinder.getHoodRotations(effectiveDistance);
-        double shotVelocity = RangeFinder.getShotVelocity(effectiveDistance);
-        // Use the full turret velocity for the aim lead, including the tangential
-        // velocity caused by rotating around the robot center.
-        targetPose = new Pose2d(
-                best.getX() - turretVelocity.getX() * tof,
-                best.getY() - turretVelocity.getY() * tof,
-                new Rotation2d());
-        targetPosePublisher.set(targetPose);
-
-        shotSolution = new ShotSolution(
-                targetPose,
-                distance,
-                effectiveDistance,
-                tof,
-                radialVelocity,
-                shotVelocity,
-                hoodRotation,
-                turretVelocity.getX(),
-                turretVelocity.getY());
-
-        SmartDashboard.putNumber("TurretVelX", turretVelocity.getX());
-        SmartDashboard.putNumber("TurretVelY", turretVelocity.getY());
-        SmartDashboard.putNumber("RadialVelocity", radialVelocity);
-        SmartDashboard.putNumber("ShotDistance", distance);
-        SmartDashboard.putNumber("EffectiveShotDistance", effectiveDistance);
-        SmartDashboard.putNumber("ShotTOF", tof);
-        SmartDashboard.putNumber("ShotVelocity", shotVelocity);
-        SmartDashboard.putNumber("HoodRotation", hoodRotation);
-
-        // @formatter:off
+    // @formatter:off
         // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
         // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
         // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -357,25 +207,6 @@ public final class RobotStateMachine {
         // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
         // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
         // @formatter:on
-    }
-
-    public double getTOF(double dist) {
-        // Apx launch angle is 65 deg
-        // double shootAng = Units.degreesToRadians(65);
-        // double dh = Units.inchesToMeters(52 - 19);
-        // double term = Math.pow(shotVelocity, 2) * Math.pow(Math.sin(shootAng), 2) -
-        // (2 * 9.8 * dh);
-        // double safeTerm = Math.max(0.0, term);
-        // double timeOfFlight = ((shotVelocity * Math.sin(shootAng)) +
-        // Math.sqrt(safeTerm)) / 9.8;
-        // return timeOfFlight;
-
-        return RangeFinder.getTOF(dist);
-    }
-
-    public Turret getTurret() {
-        return m_Turret;
-    }
 
     public ChassisSpeeds getFieldSpeeds() {
         if (drivetrain == null) {
@@ -391,13 +222,6 @@ public final class RobotStateMachine {
      * @param fieldSpeeds field-relative chassis speeds
      * @return field-relative turret-base velocity
      */
-    public Translation2d getTurretFieldVelocity(ChassisSpeeds fieldSpeeds) {
-        Translation2d turretOffset = TurretConstants.ROBOT_TO_TURRET_BASE.getTranslation()
-                .rotateBy(pose.getRotation());
-        return new Translation2d(
-                fieldSpeeds.vxMetersPerSecond - fieldSpeeds.omegaRadiansPerSecond * turretOffset.getY(),
-                fieldSpeeds.vyMetersPerSecond + fieldSpeeds.omegaRadiansPerSecond * turretOffset.getX());
-    }
 
     public ChassisSpeeds getChassisSpeeds() {
         return drivetrain.getKinematics().toChassisSpeeds(
@@ -406,113 +230,11 @@ public final class RobotStateMachine {
                 drivetrain.getModule(3).getCurrentState());
     }
 
-    public void resetVisionPose(Pose2d pose) {
-        m_vision.resetVisionPose(pose);
-    }
-
-    // public void getVisionEst(String name) {
-    // m_vision.getEstPoses(name);
-    // }
-
     public void bindDrivetrain(CommandSwerveDrivetrain drivetrain) {
         this.drivetrain = drivetrain;
     }
 
-    public double distToTag() {
-        return pose.getTranslation().getDistance(HubPose.getTranslation());
-    }
-
-    public boolean isFarEnough() {
-        return distToTag() > 3.3;
-    }
-
-    public boolean isUpToSpeed() {
-        return m_Flywheel.isUpToSpeed();
-    }
-
     /** Shared target and velocity data used by turret and flywheel control. */
-    public static final class ShotSolution {
-        private final Pose2d targetPose;
-        private final double distance;
-        private final double effectiveDistance;
-        private final double timeOfFlight;
-        private final double radialVelocity;
-        private final double flywheelSpeed;
-        private final double hoodRotation;
-        private final double turretVelocityX;
-        private final double turretVelocityY;
-
-        private ShotSolution(
-                Pose2d targetPose,
-                double distance,
-                double effectiveDistance,
-                double timeOfFlight,
-                double radialVelocity,
-                double flywheelSpeed,
-                double hoodRotation,
-                double turretVelocityX,
-                double turretVelocityY) {
-            this.targetPose = targetPose;
-            this.distance = distance;
-            this.effectiveDistance = effectiveDistance;
-            this.timeOfFlight = timeOfFlight;
-            this.radialVelocity = radialVelocity;
-            this.flywheelSpeed = flywheelSpeed;
-            this.hoodRotation = hoodRotation;
-            this.turretVelocityX = turretVelocityX;
-            this.turretVelocityY = turretVelocityY;
-        }
-
-        private static ShotSolution empty() {
-            return new ShotSolution(new Pose2d(), 0, 0, 0, 0, 0, 0, 0, 0);
-        }
-
-        public Pose2d getTargetPose() {
-            return targetPose;
-        }
-
-        public double getDistance() {
-            return distance;
-        }
-
-        public double getEffectiveDistance() {
-            return effectiveDistance;
-        }
-
-        public double getTimeOfFlight() {
-            return timeOfFlight;
-        }
-
-        public double getRadialVelocity() {
-            return radialVelocity;
-        }
-
-        public double getFlywheelSpeed() {
-            return flywheelSpeed;
-        }
-        public double getHoodRotation() {
-            return hoodRotation;
-        }
-
-        public double getTurretVelocityX() {
-            return turretVelocityX;
-        }
-
-        public double getTurretVelocityY() {
-            return turretVelocityY;
-        }
-    }
-
-    public boolean isFacingHub() {
-        double dx = targetPose.getX() - pose.getX();
-        double dy = targetPose.getY() - pose.getY();
-        double targetAngle = Math.atan2(dy, dx);
-        double delta = targetAngle - (pose.getRotation().getRadians() - Math.PI);
-        delta = Math.atan2(Math.sin(delta), Math.cos(delta));
-        double tolerance = Math.toRadians(20);
-
-        return Math.abs(delta) < tolerance;
-    }
 
     /**
      * Sets the current field zone override.
@@ -521,24 +243,6 @@ public final class RobotStateMachine {
      */
     public void setCurrentZone(FieldZone currentZone) {
         this.currentZone = currentZone;
-    }
-
-    /**
-     * Bind the vision subsystem so this state machine can always fetch the latest
-     * pose.
-     */
-    public void bindVision(Vision vision) {
-        if (vision != null) {
-            m_vision = vision;
-        }
-    }
-
-    /**
-     * Get the latest robot pose, refreshing from the vision estimator when present.
-     */
-    public Pose2d getPose() {
-        refreshPoseFromVision();
-        return pose;
     }
 
     /**
@@ -843,7 +547,6 @@ public final class RobotStateMachine {
     public void setState(RobotState next) {
         if (next == state)
             return;
-        refreshPoseFromVision();
         update(next);
     }
 
@@ -871,22 +574,6 @@ public final class RobotStateMachine {
             default:
                 break;
         }
-    }
-
-    /**
-     * Pull the latest pose from the bound vision supplier and cache it locally.
-     */
-    private void refreshPoseFromVision() {
-        if (m_vision != null) {
-            Pose2d latest = m_vision.getEstimatedPose();
-            if (latest != null) {
-                pose = latest;
-            }
-        }
-    }
-
-    public double getPoseTime() {
-        return m_vision.getPoseTime();
     }
 
     /**
@@ -967,31 +654,5 @@ public final class RobotStateMachine {
 
     public boolean isInAlliance() {
         return checkZone() == FieldZone.ALLIANCE;
-    }
-
-    private Optional<Pose2d> getBestPoseTarget() {
-        if (checkZone() == FieldZone.ALLIANCE) {
-            return Optional.of(HubPose);
-        } else {
-            // return feed position
-            if (getAlliance() == Alliance.Blue) {
-                if (checkZone() == FieldZone.NEUTRAL_TOP) {
-                    // top blue pose
-                    return Optional.of(new Pose2d(4.0, 1.681, new Rotation2d()));
-                } else if (checkZone() == FieldZone.NEUTRAL_BOTTOM) {
-                    // bottom blue pose
-                    return Optional.of(new Pose2d(4.0, 5.835, new Rotation2d()));
-                }
-            } else {
-                if (checkZone() == FieldZone.NEUTRAL_BOTTOM) {
-                    // bottom red pose
-                    return Optional.of(new Pose2d(11.7, 5.835, new Rotation2d()));
-                } else if (checkZone() == FieldZone.NEUTRAL_TOP) {
-                    // top red pose
-                    return Optional.of(new Pose2d(11.7, 1.681, new Rotation2d()));
-                }
-            }
-        }
-        return Optional.empty();
     }
 }
