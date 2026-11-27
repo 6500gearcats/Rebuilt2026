@@ -46,6 +46,7 @@ public final class RobotStateMachine {
     private Color blackColor = new Color(49, 49, 49);
     private Color redColor = new Color(191, 0, 0);
     private Color greenColor = new Color(0, 191, 0);
+    private Vision m_vision;
 
     public static Pose3d Tag_POSE2D;
 
@@ -116,6 +117,7 @@ public final class RobotStateMachine {
         gameData = DriverStation.getGameSpecificMessage();
         alliance = getAlliance();
         checkAlliance();
+        refreshPoseFromVision();
         currentZone = checkZone();
         posePublisher.set(pose);
 
@@ -230,6 +232,14 @@ public final class RobotStateMachine {
                 drivetrain.getModule(3).getCurrentState());
     }
 
+    public void resetVisionPose(Pose2d pose) {
+        m_vision.resetVisionPose(pose);
+    }
+
+    // public void getVisionEst(String name) {
+    // m_vision.getEstPoses(name);
+    // }
+
     public void bindDrivetrain(CommandSwerveDrivetrain drivetrain) {
         this.drivetrain = drivetrain;
     }
@@ -243,6 +253,24 @@ public final class RobotStateMachine {
      */
     public void setCurrentZone(FieldZone currentZone) {
         this.currentZone = currentZone;
+    }
+
+    /**
+     * Bind the vision subsystem so this state machine can always fetch the latest
+     * pose.
+     */
+    public void bindVision(Vision vision) {
+        if (vision != null) {
+            m_vision = vision;
+        }
+    }
+
+    /**
+     * Get the latest robot pose, refreshing from the vision estimator when present.
+     */
+    public Pose2d getPose() {
+        refreshPoseFromVision();
+        return pose;
     }
 
     /**
@@ -574,6 +602,22 @@ public final class RobotStateMachine {
             default:
                 break;
         }
+    }
+
+    /**
+     * Pull the latest pose from the bound vision supplier and cache it locally.
+     */
+    private void refreshPoseFromVision() {
+        if (m_vision != null) {
+            Pose2d latest = m_vision.getEstimatedPose();
+            if (latest != null) {
+                pose = latest;
+            }
+        }
+    }
+
+    public double getPoseTime() {
+        return m_vision.getPoseTime();
     }
 
     /**

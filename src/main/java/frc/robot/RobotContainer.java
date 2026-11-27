@@ -85,10 +85,10 @@ public class RobotContainer {
         private final SendableChooser<Command> autoChooser;
 
         private Pose3d tagPose = Constants.APRIL_TAG_FIELD_LAYOUT.getTagPose(25).get();
+        private RobotStateMachine robotStateMachine = RobotStateMachine.getInstance();
 
         // Vision
         PhotonVisionIO photonVisionIO;
-        private final Vision m_vision;
 
         private final Telemetry logger = new Telemetry(MaxSpeed);
 
@@ -99,8 +99,9 @@ public class RobotContainer {
         /**
          * Creates the container, initializes logging, chooser options, and vision.
          */
-        public RobotContainer(Controller joystick) {
-
+        public RobotContainer() {
+                joystick = robotStateMachine.getDriver();
+                m_gunner = robotStateMachine.getGunner();
                 autoChooser = AutoBuilder.buildAutoChooser("ShootOnTheMove");
 
                 SmartDashboard.putData("Auto Chooser", autoChooser);
@@ -190,5 +191,13 @@ public class RobotContainer {
                                                 -45);
                         }
                 }
+        }
+
+        public void disableInitCode() {
+             
+        }
+
+        public void disableExitCode() {
+               
         }
 }
