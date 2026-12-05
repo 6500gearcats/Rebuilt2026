@@ -1,11 +1,11 @@
 package frc.robot.subsystems.vision.photonvision;
 
-import static frc.robot.Constants.VisionConstants.kTagLayout;
+import static frc.robot.subsystems.vision.VisionConstants.kTagLayout;
 
 import java.util.List;
 import java.util.Optional;
 
-import frc.robot.Constants.VisionConstants;
+import frc.robot.subsystems.vision.VisionConstants;
 
 import org.photonvision.PhotonCamera;
 import org.photonvision.PhotonPoseEstimator;
@@ -82,6 +82,11 @@ public class PhotonVisionSimIO implements VisionIO {
                 kTagLayout,
                 PhotonPoseEstimator.PoseStrategy.LOWEST_AMBIGUITY,
                 robotToCamera);
+    }
+
+    @Override
+    public boolean isConnected() {
+        return cameraSim.getCamera().isConnected();
     }
 
     @Override
@@ -309,7 +314,7 @@ public class PhotonVisionSimIO implements VisionIO {
     public Optional<VisionEstimate> getVisionEst() {
         PhotonPipelineResult result = getLatestResult();
         var visionEst = estimator.update(result);
-        double latestTimestamp = cameraSim.getCamera().getLatestResult().getTimestampSeconds();
+        double latestTimestamp = result.getTimestampSeconds();
         boolean newResult = Math.abs(latestTimestamp - lastEstTimestamp) > 1e-5;
         if (newResult) {
             lastEstTimestamp = latestTimestamp;
@@ -318,7 +323,7 @@ public class PhotonVisionSimIO implements VisionIO {
             isNewResult = false;
         }
 
-        if (visionEst.isEmpty()) {
+        if (!newResult || visionEst.isEmpty()) {
             return Optional.empty();
         }
         return Optional.of(new VisionEstimate(visionEst.get(), null));

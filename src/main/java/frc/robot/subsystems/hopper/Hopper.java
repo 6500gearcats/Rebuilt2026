@@ -4,24 +4,17 @@
 
 package frc.robot.subsystems.hopper;
 
-import com.ctre.phoenix6.controls.ControlRequest;
-import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.TalonFX;
-import com.revrobotics.spark.SparkMax;
-import com.revrobotics.spark.SparkLowLevel.MotorType;
 
-import edu.wpi.first.wpilibj.motorcontrol.Spark;
-import edu.wpi.first.wpilibj.motorcontrol.Talon;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import frc.robot.Constants;
 
 /**
  * Hopper subsystem that controls the indexer and kicker motors.
  */
 public class Hopper extends SubsystemBase {
   /** Creates a new Hopper. */
-  TalonFX m_hopperMotor = new TalonFX(Constants.MotorConstants.kIndexerMotorID);
-  TalonFX m_kickerMotor = new TalonFX(Constants.MotorConstants.kKickerMotorID);
+  TalonFX m_hopperMotor = new TalonFX(HopperConstants.kIndexerMotorID);
+  TalonFX m_kickerMotor = new TalonFX(HopperConstants.kKickerMotorID);
 
   public Hopper() {
   }

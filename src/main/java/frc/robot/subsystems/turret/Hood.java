@@ -15,10 +15,7 @@ import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import frc.robot.Constants.MotorConstants;
-import frc.robot.Constants.TurretConstants;
 import frc.robot.RobotStateMachine;
-import frc.robot.generated.TunerConstants;
 
 import com.ctre.phoenix6.configs.FeedbackConfigs;
 import com.ctre.phoenix6.configs.SoftwareLimitSwitchConfigs;
@@ -28,11 +25,10 @@ import com.ctre.phoenix6.signals.FeedbackSensorSourceValue;
 
 /** Controls the turret hood and reports its absolute angle sensor. */
 public class Hood extends SubsystemBase {
-  private final TalonFX m_motor = new TalonFX(MotorConstants.kTurretHoodID);
-  private final CANcoder m_encoder = new CANcoder(MotorConstants.kTurretHoodEncoderID);
+  private final TalonFX m_motor = new TalonFX(HoodConstants.kTurretHoodID);
+  private final CANcoder m_encoder = new CANcoder(HoodConstants.kTurretHoodEncoderID);
   private double m_commandedSpeed = 0.0;
   private double targetPosition = 0.0;
-  private double HOOD_INCREMENT = 0.034;
   private RobotStateMachine robotStateMachine;
 
   private final PositionVoltage positionRequest = new PositionVoltage(0).withSlot(0);
@@ -43,25 +39,25 @@ public class Hood extends SubsystemBase {
         .withMagnetSensor(new MagnetSensorConfigs()
             .withSensorDirection(SensorDirectionValue.Clockwise_Positive)
             .withAbsoluteSensorDiscontinuityPoint(
-                TurretConstants.kHoodEncoderDiscontinuityPointRotations)
-            .withMagnetOffset(-TurretConstants.kHoodEncoderZeroRotations));
+                HoodConstants.kHoodEncoderDiscontinuityPointRotations)
+            .withMagnetOffset(-HoodConstants.kHoodEncoderZeroRotations));
     m_encoder.getConfigurator().apply(encoderConfig);
 
     TalonFXConfiguration motorConfig = new TalonFXConfiguration()
             .withFeedback(new FeedbackConfigs()
-                    .withFeedbackRemoteSensorID(MotorConstants.kTurretHoodEncoderID)
+                    .withFeedbackRemoteSensorID(HoodConstants.kTurretHoodEncoderID)
                     .withFeedbackSensorSource(FeedbackSensorSourceValue.RemoteCANcoder)
                     // The CANcoder is directly measuring the hood mechanism.
-                    .withSensorToMechanismRatio(1.0))
+                    .withSensorToMechanismRatio(HoodConstants.SENSOR_RATIO))
             .withSoftwareLimitSwitch(new SoftwareLimitSwitchConfigs()
                     .withForwardSoftLimitEnable(true)
                     .withForwardSoftLimitThreshold(
-                            TurretConstants.kHoodMaxPositionRotations)
+                            HoodConstants.kHoodMaxPositionRotations)
                     .withReverseSoftLimitEnable(true)
                     .withReverseSoftLimitThreshold(
-                            TurretConstants.kHoodMinPositionRotations)
+                            HoodConstants.kHoodMinPositionRotations)
 //                            ).withSlot0(new Slot0Configs().withKS(1.0).withKP(1.0));
-                            ).withSlot0(new Slot0Configs().withKS(2.0).withKV(0.02).withKP(10.0));
+                            ).withSlot0(new Slot0Configs().withKS(HoodConstants.STATIC_GAIN).withKV(HoodConstants.VELOCITY_GAIN).withKP(HoodConstants.POSITION_GAIN));
     m_motor.getConfigurator().apply(motorConfig);
 
     // Seed motor feedback and the first target from the calibrated absolute angle.
@@ -126,11 +122,11 @@ public class Hood extends SubsystemBase {
   }
 
   private boolean isAtLowerLimit(double positionRotations) {
-    return positionRotations <= TurretConstants.kHoodMinPositionRotations;
+    return positionRotations <= HoodConstants.kHoodMinPositionRotations;
   }
 
   private boolean isAtUpperLimit(double positionRotations) {
-    return positionRotations >= TurretConstants.kHoodMaxPositionRotations;
+    return positionRotations >= HoodConstants.kHoodMaxPositionRotations;
   }
 
   /** Returns the zeroed absolute hood position in rotations. */
@@ -144,10 +140,10 @@ public class Hood extends SubsystemBase {
   }
 
   public void moveDownOneStep(){
-    targetPosition -= HOOD_INCREMENT;
-    if (targetPosition <= TurretConstants.kHoodMinPositionRotations){
+    targetPosition -= HoodConstants.HOOD_INCREMENT;
+    if (targetPosition <= HoodConstants.kHoodMinPositionRotations){
         SmartDashboard.putBoolean("Hood move down blocked", true);
-        targetPosition = TurretConstants.kHoodMinPositionRotations;
+        targetPosition = HoodConstants.kHoodMinPositionRotations;
     }else{
         SmartDashboard.putBoolean("Hood move down blocked", false);
     }
@@ -155,10 +151,10 @@ public class Hood extends SubsystemBase {
     m_motor.setControl(positionRequest.withPosition(targetPosition));
   }
   public void moveUpOneStep(){
-    targetPosition += HOOD_INCREMENT;
-    if (targetPosition >= TurretConstants.kHoodMaxPositionRotations){
+    targetPosition += HoodConstants.HOOD_INCREMENT;
+    if (targetPosition >= HoodConstants.kHoodMaxPositionRotations){
         SmartDashboard.putBoolean("Hood move up blocked", true);
-        targetPosition = TurretConstants.kHoodMaxPositionRotations;
+        targetPosition = HoodConstants.kHoodMaxPositionRotations;
     }else{
         SmartDashboard.putBoolean("Hood move up blocked", false);
     }

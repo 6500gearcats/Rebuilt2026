@@ -24,8 +24,9 @@ import edu.wpi.first.wpilibj.RobotBase;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import frc.robot.Constants.VisionConstants;
-import frc.robot.Constants.DriveConstants;
+import frc.robot.subsystems.vision.VisionConstants;
+import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
+import edu.wpi.first.wpilibj.Timer;
 import frc.robot.subsystems.vision.photonvision.PhotonVisionSimIO;
 
 public class Vision extends SubsystemBase {
@@ -58,12 +59,11 @@ public class Vision extends SubsystemBase {
    */
   private static final Vector<N3> m_visionStndDev = VecBuilder.fill(0.1, 0.1, Units.degreesToRadians(0.1));
 
-  @SuppressWarnings("unused")
   private final VisionIO[] io;
   private AprilTagFieldLayout tagLayout;
 
   private VisionSystemSim sim = null;
-  private final ArrayList<VisionIO> m_visionOdometryCams = new ArrayList<VisionIO>();
+  private final double[] lastEstimateTimes;
   private final ArrayList<PhotonVisionSimIO> m_simCameras = new ArrayList<PhotonVisionSimIO>();
   private final ArrayList<PhotonVisionSimIO> m_turretCamSims = new ArrayList<PhotonVisionSimIO>();
   SwerveDrivePoseEstimator estimator;
@@ -81,15 +81,17 @@ public class Vision extends SubsystemBase {
    * @param poseSupplier                 drivetrain pose supplier
    * @param io                           vision IO instances
    */
-  public Vision(Supplier<Rotation2d> rotationSupplier,
+  public Vision(SwerveDriveKinematics kinematics, Supplier<Rotation2d> rotationSupplier,
       Supplier<SwerveModulePosition[]> swerveModulePositionSupplier, Supplier<Pose2d> poseSupplier, VisionIO... io) {
 
     this.io = io;
+    lastEstimateTimes = new double[io.length];
+    java.util.Arrays.fill(lastEstimateTimes, Double.NEGATIVE_INFINITY);
     this.m_rotationSupplier = rotationSupplier;
     this.m_swerveModulePositionSupplier = swerveModulePositionSupplier;
     this.m_poseSupplier = poseSupplier;
     estimator = new SwerveDrivePoseEstimator(
-        DriveConstants.kDriveKinematics,
+        kinematics,
         m_rotationSupplier.get(),
         m_swerveModulePositionSupplier.get(),
         new Pose2d(),
@@ -97,9 +99,7 @@ public class Vision extends SubsystemBase {
         m_visionStndDev);
 
     for (VisionIO visionIO : io) {
-      if (visionIO.forPoseEstimation()) {
-        m_visionOdometryCams.add(visionIO);
-      }
+      SmartDashboard.putString("Vision/" + visionIO.getName() + "/Configured name", visionIO.getName());
       if (visionIO instanceof PhotonVisionSimIO) {
         if (sim == null) {
           sim = new VisionSystemSim("main");
@@ -114,11 +114,12 @@ public class Vision extends SubsystemBase {
     if (sim != null) {
       setUpSim();
     }
-    SmartDashboard.putData("Field", m_field);
+    SmartDashboard.putData("Fused pose", m_field);
   }
 
   public Vision() {
     io = null;
+    lastEstimateTimes = new double[0];
     estimator = null;
     isReplay = true;
   }
@@ -131,19 +132,26 @@ public class Vision extends SubsystemBase {
     estimator.update(
         m_rotationSupplier.get(),
         m_swerveModulePositionSupplier.get());
-    for (VisionIO visionIO : m_visionOdometryCams) {
+    for (int i = 0; i < io.length; i++) {
+      VisionIO visionIO = io[i];
+      String key = "Vision/" + visionIO.getName() + "/";
+      SmartDashboard.putBoolean(key + "Connected", visionIO.isConnected());
+      if (!visionIO.forPoseEstimation()) {
+        continue;
+      }
       for (VisionEstimate est : visionIO.getVisionEstimates()) {
         estimator.addVisionMeasurement(
                 est.getPose(),
                 est.getTimestamp(),
                 est.getStdDevs().orElse(m_visionStndDev));
+        lastEstimateTimes[i] = Math.max(lastEstimateTimes[i], est.getTimestamp());
       }
+      SmartDashboard.putNumber(key + "Last accepted age (s)", Double.isFinite(lastEstimateTimes[i])
+          ? Math.max(0, Timer.getFPGATimestamp() - lastEstimateTimes[i]) : -1);
     }
-    // In sim, fall back to drivetrain sim pose if module positions aren't simulated
+    m_field.setRobotPose(estimator.getEstimatedPosition());
     if (RobotBase.isSimulation() && m_poseSupplier != null) {
-      m_field.setRobotPose(m_poseSupplier.get());
-    } else {
-      m_field.setRobotPose(estimator.getEstimatedPosition());
+      m_field.getObject("Simulated drivetrain").setPose(m_poseSupplier.get());
     }
   }
 
@@ -163,7 +171,9 @@ public class Vision extends SubsystemBase {
         sim.adjustCamera(cameraSim.getCameraSim(), robotToCamera);
       }
     }
-    sim.update(m_poseSupplier.get());
+    if (sim != null) {
+      sim.update(m_poseSupplier.get());
+    }
   }
 
   public void setUpSim() {

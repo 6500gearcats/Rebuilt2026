@@ -22,12 +22,11 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
  */
 @SuppressWarnings("unused")
 public class LedCANdle extends SubsystemBase {
-  private static CANdle candle = new CANdle(50, "Default Name");
+  private static CANdle candle = new CANdle(LedConstants.CAN_ID, LedConstants.CAN_BUS);
   private static CANdleConfiguration config = new CANdleConfiguration();
-  private static final int END_INDEX = 185; // 8 for CANdle + 177 for strip
 
   private static EmptyAnimation empty = new EmptyAnimation(0);
-  private static RainbowAnimation rainbow = new RainbowAnimation(0, END_INDEX);
+  private static RainbowAnimation rainbow = new RainbowAnimation(0, LedConstants.END_INDEX);
 
   private static Timer timer = new Timer();
   private static int fps = 20;
@@ -47,7 +46,7 @@ public class LedCANdle extends SubsystemBase {
   public LedCANdle() {
     candle.getConfigurator().apply(config);
     candle.setControl(empty);
-    candle.setControl(new SolidColor(0, END_INDEX).withColor(new RGBWColor(0, 255, 0)));
+    candle.setControl(new SolidColor(0, LedConstants.END_INDEX).withColor(new RGBWColor(0, 255, 0)));
 
     flags.put("trans", transFlag);
     flags.put("bi", biFlag);
@@ -66,7 +65,7 @@ public class LedCANdle extends SubsystemBase {
    */
   public void setLedColor(int r, int g, int b) {
     candle.setControl(empty);
-    candle.setControl(new SolidColor(0, END_INDEX).withColor(new RGBWColor(r, g, b)));
+    candle.setControl(new SolidColor(0, LedConstants.END_INDEX).withColor(new RGBWColor(r, g, b)));
   }
 
   /** Starts the built-in rainbow animation. */
@@ -84,7 +83,7 @@ public class LedCANdle extends SubsystemBase {
     // System.out.println(brightness.getAsDouble());
     double scale = brightness.getAsDouble();
     candle.setControl(empty);
-    candle.setControl(new SolidColor(0, END_INDEX)
+    candle.setControl(new SolidColor(0, LedConstants.END_INDEX)
         .withColor(new RGBWColor(
             (int) (color[0] * scale),
             (int) (color[1] * scale),
@@ -106,7 +105,7 @@ public class LedCANdle extends SubsystemBase {
     int increment = 6;
     int count = 0 + 8; // offset for CANdle
     int color = 0;
-    while (count < END_INDEX) {
+    while (count < LedConstants.END_INDEX) {
       candle.setControl(new SolidColor(count, count + increment)
           .withColor(flag[color % flag.length]));
       count += increment;

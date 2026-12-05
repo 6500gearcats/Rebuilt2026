@@ -1,0 +1,404 @@
+{
+  ".codex/hooks.json": {
+    "mtime": 1796269534.7518394,
+    "seen": 1796269819.68007,
+    "ast_hash": "005ac71c84af2cae38e255e2b9de2411",
+    "semantic_hash": "005ac71c84af2cae38e255e2b9de2411"
+  },
+  ".vscode/launch.json": {
+    "mtime": 1796000851.7882426,
+    "seen": 1796269819.680073,
+    "ast_hash": "7f337320e78b86f3128652212991d4c1",
+    "semantic_hash": "7f337320e78b86f3128652212991d4c1"
+  },
+  ".vscode/settings.json": {
+    "mtime": 1796000851.7883062,
+    "seen": 1796269819.680074,
+    "ast_hash": "8e56f0c660282576011f53c5694b1565",
+    "semantic_hash": "8e56f0c660282576011f53c5694b1565"
+  },
+  ".wpilib/wpilib_preferences.json": {
+    "mtime": 1796000851.78838,
+    "seen": 1796269819.680075,
+    "ast_hash": "9ca1b7fb4eca1c9f9ba4a53404bd5fd9",
+    "semantic_hash": "9ca1b7fb4eca1c9f9ba4a53404bd5fd9"
+  },
+  "andymark.json": {
+    "mtime": 1796001375.278769,
+    "seen": 1796269819.680075,
+    "ast_hash": "b3b406241bcbcd694a1ab5737d99c6af",
+    "semantic_hash": "b3b406241bcbcd694a1ab5737d99c6af"
+  },
+  "build.gradle": {
+    "mtime": 1796001393.188355,
+    "seen": 1796269819.680075,
+    "ast_hash": "367eed0ff3b3ff7b8f34dbd6318cfd1d",
+    "semantic_hash": "367eed0ff3b3ff7b8f34dbd6318cfd1d"
+  },
+  "gradlew": {
+    "mtime": 1796000851.7888336,
+    "seen": 1796269819.6800761,
+    "ast_hash": "f092910dfa8e47c5a37a452c3f6baf8a",
+    "semantic_hash": "f092910dfa8e47c5a37a452c3f6baf8a"
+  },
+  "log/shootFile.json": {
+    "mtime": 1796000851.7889261,
+    "seen": 1796269819.680077,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "settings.gradle": {
+    "mtime": 1796000851.788982,
+    "seen": 1796269819.680078,
+    "ast_hash": "1d666710efa96bc697795418bf812293",
+    "semantic_hash": "1d666710efa96bc697795418bf812293"
+  },
+  "simgui-ds.json": {
+    "mtime": 1796000851.789033,
+    "seen": 1796269819.6800792,
+    "ast_hash": "1d0bfbb0aa587394fc48cbee3c4139a2",
+    "semantic_hash": "1d0bfbb0aa587394fc48cbee3c4139a2"
+  },
+  "src/main/deploy/pathplanner/navgrid.json": {
+    "mtime": 1796000851.7911804,
+    "seen": 1796269819.6800792,
+    "ast_hash": "58198b9cd6e07f1423db6fdf514c933c",
+    "semantic_hash": "58198b9cd6e07f1423db6fdf514c933c"
+  },
+  "src/main/deploy/pathplanner/settings.json": {
+    "mtime": 1796000851.7967474,
+    "seen": 1796269819.6800792,
+    "ast_hash": "ffca92d2643299aff913300185a82bac",
+    "semantic_hash": "ffca92d2643299aff913300185a82bac"
+  },
+  "src/main/java/frc/robot/BuildConstants.java": {
+    "mtime": 1796001384.3260906,
+    "seen": 1796269819.68008,
+    "ast_hash": "2eed0768148c9f9bf976940ad2cdb5d2",
+    "semantic_hash": "2eed0768148c9f9bf976940ad2cdb5d2"
+  },
+  "src/main/java/frc/robot/Constants.java": {
+    "mtime": 1796001375.3470402,
+    "seen": 1796269819.68008,
+    "ast_hash": "60c5008f4894967509175fb0b9170dd6",
+    "semantic_hash": "60c5008f4894967509175fb0b9170dd6"
+  },
+  "src/main/java/frc/robot/Main.java": {
+    "mtime": 1796000851.7969637,
+    "seen": 1796269819.68008,
+    "ast_hash": "81beb1c497f4e1d8da2815877707c188",
+    "semantic_hash": "81beb1c497f4e1d8da2815877707c188"
+  },
+  "src/main/java/frc/robot/Robot.java": {
+    "mtime": 1796001393.1884882,
+    "seen": 1796269819.680081,
+    "ast_hash": "857a762cff1aef5b921f966b85271a8a",
+    "semantic_hash": "857a762cff1aef5b921f966b85271a8a"
+  },
+  "src/main/java/frc/robot/RobotContainer.java": {
+    "mtime": 1796001393.1886075,
+    "seen": 1796269819.680081,
+    "ast_hash": "f4276d9c33b43f51670e183ae8265b0b",
+    "semantic_hash": "f4276d9c33b43f51670e183ae8265b0b"
+  },
+  "src/main/java/frc/robot/RobotStateMachine.java": {
+    "mtime": 1796001393.1887429,
+    "seen": 1796269819.6800818,
+    "ast_hash": "e65bd835b6fe938f254322761bc3a304",
+    "semantic_hash": "e65bd835b6fe938f254322761bc3a304"
+  },
+  "src/main/java/frc/robot/Telemetry.java": {
+    "mtime": 1796001393.1888485,
+    "seen": 1796269819.6800818,
+    "ast_hash": "3b8b1ebac87c003f4138e6b075115770",
+    "semantic_hash": "3b8b1ebac87c003f4138e6b075115770"
+  },
+  "src/main/java/frc/robot/commands/AlignTurretToHub.java": {
+    "mtime": 1796001375.35122,
+    "seen": 1796269819.6800818,
+    "ast_hash": "2c39910f726057480a941b1ec01ed4bf",
+    "semantic_hash": "2c39910f726057480a941b1ec01ed4bf"
+  },
+  "src/main/java/frc/robot/commands/ClimbPole.java": {
+    "mtime": 1796000851.7974129,
+    "seen": 1796269819.680083,
+    "ast_hash": "939f73f1c8709c6fabef4c07c95294fe",
+    "semantic_hash": "939f73f1c8709c6fabef4c07c95294fe"
+  },
+  "src/main/java/frc/robot/commands/ControllerRumble.java": {
+    "mtime": 1796000851.7974539,
+    "seen": 1796269819.680083,
+    "ast_hash": "8e123e870c3f2b4f3d26fb6ade5425ca",
+    "semantic_hash": "8e123e870c3f2b4f3d26fb6ade5425ca"
+  },
+  "src/main/java/frc/robot/commands/CoolSnurbo.java": {
+    "mtime": 1796000851.797511,
+    "seen": 1796269819.680083,
+    "ast_hash": "45bf73443002164498f67f9230fc3a8b",
+    "semantic_hash": "45bf73443002164498f67f9230fc3a8b"
+  },
+  "src/main/java/frc/robot/commands/HomeIntake.java": {
+    "mtime": 1796000851.7975612,
+    "seen": 1796269819.680084,
+    "ast_hash": "f1f5ff8f2dbfa42e31bec42a2344838a",
+    "semantic_hash": "f1f5ff8f2dbfa42e31bec42a2344838a"
+  },
+  "src/main/java/frc/robot/commands/MoveTurret.java": {
+    "mtime": 1796000851.7976754,
+    "seen": 1796269819.680084,
+    "ast_hash": "152f6665cee08023cca332bdc19ffda1",
+    "semantic_hash": "152f6665cee08023cca332bdc19ffda1"
+  },
+  "src/main/java/frc/robot/commands/RunHopper.java": {
+    "mtime": 1796000851.7977247,
+    "seen": 1796269819.680084,
+    "ast_hash": "dda2544465c3a7ffbf11fa9640bf6557",
+    "semantic_hash": "dda2544465c3a7ffbf11fa9640bf6557"
+  },
+  "src/main/java/frc/robot/commands/RunHopperBack.java": {
+    "mtime": 1796000851.7977643,
+    "seen": 1796269819.680085,
+    "ast_hash": "465a7e531dc32fd4e5b71cf9bd063ef3",
+    "semantic_hash": "465a7e531dc32fd4e5b71cf9bd063ef3"
+  },
+  "src/main/java/frc/robot/commands/RunIntake.java": {
+    "mtime": 1796000851.7978013,
+    "seen": 1796269819.680085,
+    "ast_hash": "2ed00c3900594c4c3adeb4e04a5cfa53",
+    "semantic_hash": "2ed00c3900594c4c3adeb4e04a5cfa53"
+  },
+  "src/main/java/frc/robot/commands/SetTurretAngle.java": {
+    "mtime": 1796000851.7978406,
+    "seen": 1796269819.680086,
+    "ast_hash": "050a605f3b4e0a77d6c1fe9c7f0a63d4",
+    "semantic_hash": "050a605f3b4e0a77d6c1fe9c7f0a63d4"
+  },
+  "src/main/java/frc/robot/commands/ShootFuel.java": {
+    "mtime": 1796001375.351444,
+    "seen": 1796269819.680086,
+    "ast_hash": "21a818faa38e918493f484120902f8b7",
+    "semantic_hash": "21a818faa38e918493f484120902f8b7"
+  },
+  "src/main/java/frc/robot/commands/ShootingSequence.java": {
+    "mtime": 1796000851.7979293,
+    "seen": 1796269819.680086,
+    "ast_hash": "4abe98168f44cc5137fd94e6b095ee5b",
+    "semantic_hash": "4abe98168f44cc5137fd94e6b095ee5b"
+  },
+  "src/main/java/frc/robot/commands/ShootingSequenceUTS.java": {
+    "mtime": 1796000851.797969,
+    "seen": 1796269819.680087,
+    "ast_hash": "051e803ab51d44f35e0e68438d52729b",
+    "semantic_hash": "051e803ab51d44f35e0e68438d52729b"
+  },
+  "src/main/java/frc/robot/commands/StaggerHopper.java": {
+    "mtime": 1796000851.7980223,
+    "seen": 1796269819.680087,
+    "ast_hash": "52d69192714131de4dc4c5e689811488",
+    "semantic_hash": "52d69192714131de4dc4c5e689811488"
+  },
+  "src/main/java/frc/robot/commands/UncoolSnurbo.java": {
+    "mtime": 1796000851.7980654,
+    "seen": 1796269819.680087,
+    "ast_hash": "cc84ca4753826cba28d7da19da262efd",
+    "semantic_hash": "cc84ca4753826cba28d7da19da262efd"
+  },
+  "src/main/java/frc/robot/commands/UpToSpeedHopperShoot.java": {
+    "mtime": 1796001375.3515704,
+    "seen": 1796269819.680088,
+    "ast_hash": "2d1adb6a4bc5f956ecdb428942dcec8c",
+    "semantic_hash": "2d1adb6a4bc5f956ecdb428942dcec8c"
+  },
+  "src/main/java/frc/robot/generated/TunerConstants.java": {
+    "mtime": 1796001375.351829,
+    "seen": 1796269819.680088,
+    "ast_hash": "1f66dfd9841a1812befa82ca6ded261b",
+    "semantic_hash": "1f66dfd9841a1812befa82ca6ded261b"
+  },
+  "src/main/java/frc/robot/subsystems/Climber.java": {
+    "mtime": 1796000851.7983048,
+    "seen": 1796269819.680089,
+    "ast_hash": "28f2406c74ccf1b283ac7ab644cbc134",
+    "semantic_hash": "28f2406c74ccf1b283ac7ab644cbc134"
+  },
+  "src/main/java/frc/robot/subsystems/CommandSwerveDrivetrain.java": {
+    "mtime": 1796000851.7983832,
+    "seen": 1796269819.680089,
+    "ast_hash": "c6ba7f7ffc8e03228832dfbbb5255750",
+    "semantic_hash": "c6ba7f7ffc8e03228832dfbbb5255750"
+  },
+  "src/main/java/frc/robot/subsystems/LedCANdle.java": {
+    "mtime": 1796000851.798449,
+    "seen": 1796269819.680089,
+    "ast_hash": "0128218a85aad415e6d48c7b75bcf8f6",
+    "semantic_hash": "0128218a85aad415e6d48c7b75bcf8f6"
+  },
+  "src/main/java/frc/robot/subsystems/hopper/Hopper.java": {
+    "mtime": 1796000851.7985241,
+    "seen": 1796269819.6800902,
+    "ast_hash": "87af56ee460557b8b8137752fdcb4e95",
+    "semantic_hash": "87af56ee460557b8b8137752fdcb4e95"
+  },
+  "src/main/java/frc/robot/subsystems/intake/Intake.java": {
+    "mtime": 1796000851.7986112,
+    "seen": 1796269819.6800902,
+    "ast_hash": "d76cc2942887a06eaa8976339add9f3c",
+    "semantic_hash": "d76cc2942887a06eaa8976339add9f3c"
+  },
+  "src/main/java/frc/robot/subsystems/turret/Flywheel.java": {
+    "mtime": 1796001375.3519497,
+    "seen": 1796269819.680091,
+    "ast_hash": "ff12ffa25142defa2adb42d1be8b56b9",
+    "semantic_hash": "ff12ffa25142defa2adb42d1be8b56b9"
+  },
+  "src/main/java/frc/robot/subsystems/turret/Hood.java": {
+    "mtime": 1796001375.3520308,
+    "seen": 1796269819.680091,
+    "ast_hash": "99a98a4278b8482e65053de33fe2af42",
+    "semantic_hash": "99a98a4278b8482e65053de33fe2af42"
+  },
+  "src/main/java/frc/robot/subsystems/turret/Turret.java": {
+    "mtime": 1796001375.3522315,
+    "seen": 1796269819.6800919,
+    "ast_hash": "c30299aca0568911c4ed7456f776e3a2",
+    "semantic_hash": "c30299aca0568911c4ed7456f776e3a2"
+  },
+  "src/main/java/frc/robot/subsystems/vision/PoseEstimate.java": {
+    "mtime": 1796001393.1889048,
+    "seen": 1796269819.6800919,
+    "ast_hash": "40fd4efa0629939ba7681d08417d580c",
+    "semantic_hash": "40fd4efa0629939ba7681d08417d580c"
+  },
+  "src/main/java/frc/robot/subsystems/vision/RawFiducial.java": {
+    "mtime": 1796001393.188962,
+    "seen": 1796269819.6800928,
+    "ast_hash": "11ef2e028533554bbe486cfabcf607cd",
+    "semantic_hash": "11ef2e028533554bbe486cfabcf607cd"
+  },
+  "src/main/java/frc/robot/subsystems/vision/Vision.java": {
+    "mtime": 1796001393.1890635,
+    "seen": 1796269819.6800928,
+    "ast_hash": "b6ad72063c4d9b299095bca51aa562b1",
+    "semantic_hash": "b6ad72063c4d9b299095bca51aa562b1"
+  },
+  "src/main/java/frc/robot/subsystems/vision/VisionEstimate.java": {
+    "mtime": 1796001393.1891418,
+    "seen": 1796269819.6800928,
+    "ast_hash": "1c00ef97a6e7bca9f07a1e61055356f6",
+    "semantic_hash": "1c00ef97a6e7bca9f07a1e61055356f6"
+  },
+  "src/main/java/frc/robot/subsystems/vision/VisionIO.java": {
+    "mtime": 1796000851.798959,
+    "seen": 1796269819.680094,
+    "ast_hash": "44d79d5442fb159b51a5165c9268ec1a",
+    "semantic_hash": "44d79d5442fb159b51a5165c9268ec1a"
+  },
+  "src/main/java/frc/robot/subsystems/vision/photonvision/PhotonVisionIO.java": {
+    "mtime": 1796001393.189475,
+    "seen": 1796269819.680094,
+    "ast_hash": "fffb7c1429949e70e59079b39361b8bc",
+    "semantic_hash": "fffb7c1429949e70e59079b39361b8bc"
+  },
+  "src/main/java/frc/robot/subsystems/vision/photonvision/PhotonVisionSimIO.java": {
+    "mtime": 1796000851.7993915,
+    "seen": 1796269819.680094,
+    "ast_hash": "c063de424d714ad2ab02fce120f9fd55",
+    "semantic_hash": "c063de424d714ad2ab02fce120f9fd55"
+  },
+  "src/main/java/frc/robot/utility/RangeFinder.java": {
+    "mtime": 1796001375.3523288,
+    "seen": 1796269819.680095,
+    "ast_hash": "8dc7ae6ffd3b009f7cbf0e22e9561634",
+    "semantic_hash": "8dc7ae6ffd3b009f7cbf0e22e9561634"
+  },
+  "src/main/java/frc/robot/utility/ShooterValuesSenable.java": {
+    "mtime": 1796000851.7995398,
+    "seen": 1796269819.680095,
+    "ast_hash": "77e359271b5a5089bd7861ac67f4c7c4",
+    "semantic_hash": "77e359271b5a5089bd7861ac67f4c7c4"
+  },
+  "src/main/java/frc/robot/utility/SysIDUtil.java": {
+    "mtime": 1796000851.7996082,
+    "seen": 1796269819.680096,
+    "ast_hash": "bf2ab09c516c284f535dedaccfa8b478",
+    "semantic_hash": "bf2ab09c516c284f535dedaccfa8b478"
+  },
+  "src/test/java/AlignTest.java": {
+    "mtime": 1796000851.7997217,
+    "seen": 1796269819.680096,
+    "ast_hash": "6d5262cca20f46f1e00d385591ad0014",
+    "semantic_hash": "6d5262cca20f46f1e00d385591ad0014"
+  },
+  "tuner-project.json": {
+    "mtime": 1796000851.79978,
+    "seen": 1796269819.680096,
+    "ast_hash": "e7b7ccc8171b819cb7361eb1847c3a93",
+    "semantic_hash": "e7b7ccc8171b819cb7361eb1847c3a93"
+  },
+  "vendordeps/PathplannerLib-2026.1.2.json": {
+    "mtime": 1796000851.799877,
+    "seen": 1796269819.680097,
+    "ast_hash": "b1f08eb63f78045f8a708d4e9cd21f33",
+    "semantic_hash": "b1f08eb63f78045f8a708d4e9cd21f33"
+  },
+  "vendordeps/Phoenix6-26.1.0.json": {
+    "mtime": 1796000851.7999299,
+    "seen": 1796269819.680097,
+    "ast_hash": "c984e406cd6b68df15ec91c619612972",
+    "semantic_hash": "c984e406cd6b68df15ec91c619612972"
+  },
+  "vendordeps/REVLib.json": {
+    "mtime": 1796000851.799977,
+    "seen": 1796269819.680097,
+    "ast_hash": "cac415dfcf9f14633ebf6652efae81e0",
+    "semantic_hash": "cac415dfcf9f14633ebf6652efae81e0"
+  },
+  "vendordeps/WPILibNewCommands.json": {
+    "mtime": 1796000851.8000302,
+    "seen": 1796269819.680098,
+    "ast_hash": "ea7a3c1b9abb74f5533717569fa74d66",
+    "semantic_hash": "ea7a3c1b9abb74f5533717569fa74d66"
+  },
+  "vendordeps/photonlib.json": {
+    "mtime": 1796000851.8000834,
+    "seen": 1796269819.680098,
+    "ast_hash": "cd35d9054230ffb7d531b2cc52cfb2b5",
+    "semantic_hash": "cd35d9054230ffb7d531b2cc52cfb2b5"
+  },
+  "AGENTS.md": {
+    "mtime": 1796269534.7516975,
+    "seen": 1796269819.680098,
+    "ast_hash": "c32edc89e3b5ccfae8e3294c56dbfc71",
+    "semantic_hash": "c32edc89e3b5ccfae8e3294c56dbfc71"
+  },
+  "WPILib-License.md": {
+    "mtime": 1796000851.7884274,
+    "seen": 1796269819.680099,
+    "ast_hash": "c97a7ef0562fe3f2a810e9696d353b3e",
+    "semantic_hash": "c97a7ef0562fe3f2a810e9696d353b3e"
+  },
+  "docs/Phoenix-Tuner-X-Beginner-Guide.md": {
+    "mtime": 1796001375.2790363,
+    "seen": 1796269819.680099,
+    "ast_hash": "22eb3ea6e6aa37fd8936c269b48ff53d",
+    "semantic_hash": "22eb3ea6e6aa37fd8936c269b48ff53d"
+  },
+  "plans/LETO_MERGE_PROGRESS.md": {
+    "mtime": 1796001375.3423188,
+    "seen": 1796269819.680099,
+    "ast_hash": "6f9e9077c515c44207600a79bf893ea8",
+    "semantic_hash": "6f9e9077c515c44207600a79bf893ea8"
+  },
+  "plans/leto_merge_plan.md": {
+    "mtime": 1796001375.3424482,
+    "seen": 1796269819.6801002,
+    "ast_hash": "67579d59f36745cab729a37fb463a143",
+    "semantic_hash": "67579d59f36745cab729a37fb463a143"
+  },
+  "src/main/deploy/example.txt": {
+    "mtime": 1796000851.7904887,
+    "seen": 1796269819.6801002,
+    "ast_hash": "a5c0e864e384d9b1bea36f8e7177fd3c",
+    "semantic_hash": "a5c0e864e384d9b1bea36f8e7177fd3c"
+  }
+}

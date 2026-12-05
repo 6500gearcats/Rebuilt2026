@@ -10,12 +10,11 @@ import com.ctre.phoenix6.hardware.TalonFX;
 
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import frc.robot.Constants.MotorConstants;
 
 public class Intake extends SubsystemBase {
   /** Creates a new Intake. */
-  private final TalonFX m_intakeMotor = new TalonFX(MotorConstants.kIntakeMotorID);
-  private final TalonFX m_intakeDeployMotor = new TalonFX(MotorConstants.kIntakeDeployMotorID);
+  private final TalonFX m_intakeMotor = new TalonFX(IntakeConstants.kIntakeMotorID);
+  private final TalonFX m_intakeDeployMotor = new TalonFX(IntakeConstants.kIntakeDeployMotorID);
 
   private final PositionVoltage m_req = new PositionVoltage(0);
 
@@ -25,12 +24,12 @@ public class Intake extends SubsystemBase {
 
     // set slot 0 gains
     var slot0Configs = talonFXConfigs.Slot0;
-    slot0Configs.kS = 0.25; // Add 0.25 V output to overcome static friction
-    slot0Configs.kV = 0.12; // A velocity target of 1 rps results in 0.12 V output
-    slot0Configs.kA = 0.01; // An acceleration of 1 rps/s requires 0.01 V output
-    slot0Configs.kP = 0.11; // An error of 1 rps results in 0.11 V output
-    slot0Configs.kI = 0; // no output for integrated error
-    slot0Configs.kD = 0; // no output for error derivative
+    slot0Configs.kS = IntakeConstants.slot0_kS; // Add 0.25 V output to overcome static friction
+    slot0Configs.kV = IntakeConstants.slot0_kV; // A velocity target of 1 rps results in 0.12 V output
+    slot0Configs.kA = IntakeConstants.slot0_kA; // An acceleration of 1 rps/s requires 0.01 V output
+    slot0Configs.kP = IntakeConstants.slot0_kP; // An error of 1 rps results in 0.11 V output
+    slot0Configs.kI = IntakeConstants.slot0_kI; // no output for integrated error
+    slot0Configs.kD = IntakeConstants.slot0_kD; // no output for error derivative
 
   }
 

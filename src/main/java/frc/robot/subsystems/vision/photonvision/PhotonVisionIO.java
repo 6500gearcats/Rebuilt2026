@@ -1,6 +1,6 @@
 package frc.robot.subsystems.vision.photonvision;
 
-import static frc.robot.Constants.VisionConstants.kTagLayout;
+import static frc.robot.subsystems.vision.VisionConstants.kTagLayout;
 
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -33,7 +33,7 @@ import edu.wpi.first.math.util.Units;
 import edu.wpi.first.wpilibj.Filesystem;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-import frc.robot.Constants.VisionConstants;
+import frc.robot.subsystems.vision.VisionConstants;
 import frc.robot.subsystems.vision.VisionEstimate;
 import frc.robot.subsystems.vision.VisionIO;
 
@@ -79,6 +79,11 @@ public class PhotonVisionIO implements VisionIO {
         SmartDashboard.putData("CamPose" + m_camera.getName(), m_field);
         estimator = new PhotonPoseEstimator(kTagLayout, robotToCamera);
         m_visionCam = new VisionCamera(cameraName,m_camera,estimator);
+    }
+
+    @Override
+    public boolean isConnected() {
+        return m_camera.isConnected();
     }
 
     @Override

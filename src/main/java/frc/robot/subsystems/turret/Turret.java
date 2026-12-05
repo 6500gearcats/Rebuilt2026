@@ -12,12 +12,10 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.FeedbackSensorSourceValue;
 import com.ctre.phoenix6.signals.InvertedValue;
 import edu.wpi.first.math.MathUtil;
-import edu.wpi.first.wpilibj.DigitalInput;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import frc.robot.Constants;
-import frc.robot.Constants.TurretConstants;
+import frc.robot.subsystems.turret.TurretConstants;
 import frc.robot.RobotStateMachine;
 
 /**
@@ -25,8 +23,8 @@ import frc.robot.RobotStateMachine;
  */
 public class Turret extends SubsystemBase {
   /** Creates a new Turret. */
-  private final TalonFX m_motor = new TalonFX(Constants.MotorConstants.kTurretYawMotorID);
-  private final CANcoder m_encoder = new CANcoder(Constants.MotorConstants.kTurretEncoderID);
+  private final TalonFX m_motor = new TalonFX(TurretConstants.kTurretYawMotorID);
+  private final CANcoder m_encoder = new CANcoder(TurretConstants.kTurretEncoderID);
   private PositionVoltage m_request;
   // This is from apollo and can be removed
   private final RobotStateMachine robotStateMachine;
@@ -55,30 +53,30 @@ public class Turret extends SubsystemBase {
     // The old sensor advanced 90 motor rotations per turret revolution.
     // Convert its gains to output per turret rotation (and rotation/s, rotation/s^2).
     var slot0Configs = talonFXConfigs.Slot0;
-    slot0Configs.kS = 0.2;
-    slot0Configs.kV = 5;
-    slot0Configs.kA = 3;
-    slot0Configs.kP = 3;
-    slot0Configs.kI = 0; // no output for integrated error
-    slot0Configs.kD = 0.4;
+    slot0Configs.kS = TurretConstants.slot0_kS;
+    slot0Configs.kV = TurretConstants.slot0_kV;
+    slot0Configs.kA = TurretConstants.slot0_kA;
+    slot0Configs.kP = TurretConstants.slot0_kP;
+    slot0Configs.kI = TurretConstants.slot0_kI; // no output for integrated error
+    slot0Configs.kD = TurretConstants.slot0_kD;
 
     var slot1Configs = talonFXConfigs.Slot1;
     // Dashboard tuning values now use turret rotations, not motor rotations.
-    slot1Configs.kS = 0.2;
+    slot1Configs.kS = TurretConstants.slot1_kS;
     slot1Configs.kV = SmartDashboard.getNumber("kV", 0);
     slot1Configs.kA = SmartDashboard.getNumber("kA", 0);
     slot1Configs.kP = SmartDashboard.getNumber("kP", 0);
-    slot1Configs.kI = 0; // no output for integrated error
+    slot1Configs.kI = TurretConstants.slot1_kI; // no output for integrated error
     slot1Configs.kD = SmartDashboard.getNumber("kD", 0);
 
     // Existing tuned gains, converted from motor rotations to turret rotations.
     var slot2Configs = talonFXConfigs.Slot2;
-    slot2Configs.kS = 0.20757;
-    slot2Configs.kV = 0.1;
-    slot2Configs.kA = 0.001;
-    slot2Configs.kP = 100;
-    slot2Configs.kI = 0; // no output for integrated error
-    slot2Configs.kD = 0.365;
+    slot2Configs.kS = TurretConstants.slot2_kS;
+    slot2Configs.kV = TurretConstants.slot2_kV;
+    slot2Configs.kA = TurretConstants.slot2_kA;
+    slot2Configs.kP = TurretConstants.slot2_kP;
+    slot2Configs.kI = TurretConstants.slot2_kI; // no output for integrated error
+    slot2Configs.kD = TurretConstants.slot2_kD;
 
     m_encoder.getPosition().setUpdateFrequency(100.0);
     m_encoder.getVelocity().setUpdateFrequency(100.0);

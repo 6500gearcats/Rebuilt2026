@@ -19,33 +19,26 @@ import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import frc.robot.Constants;
 import frc.robot.RobotStateMachine;
 import frc.robot.utility.RangeFinder;
-import frc.robot.Constants.MotorConstants;
 
 /**
  * Flywheel subsystem that controls the shooter motors.
  */
 public class Flywheel extends SubsystemBase {
   /** Creates a new Turret. */
-  TalonFX m_topMotor = new TalonFX(Constants.MotorConstants.kShooterMotorTopID);
+  TalonFX m_topMotor = new TalonFX(FlywheelConstants.kShooterMotorTopID);
   VelocityVoltage m_request = new VelocityVoltage(0).withSlot(0);
   public boolean snurboEnable = false;
   public double speedModifier = 1;
-  public boolean waitForSpeed = false;
   private double speedMultiplier = 0;
   public double rotationMultiplier = 0;
   private double reqSpeed;
   private double speedWithinToleranceSince = -1;
   private OptionalDouble manualSpeedOverride = OptionalDouble.empty();
-  private int m_loop = 0;
-
   private boolean speedStable = false;
-  private static final double SPEED_TOLERANCE_RPS = 2.0;
-  private static final double SPEED_STABLE_TIME_SECONDS = 0.08;
 
-  TalonFX m_bottomMotor = new TalonFX(Constants.MotorConstants.kShooterMotorBottomID);
+  TalonFX m_bottomMotor = new TalonFX(FlywheelConstants.kShooterMotorBottomID);
   private RobotStateMachine robotStateMachine;
 
   TalonFXConfiguration talonFXConfigs;
@@ -54,33 +47,21 @@ public class Flywheel extends SubsystemBase {
 
   public Flywheel(RobotStateMachine robotStateMachine) {
     this.robotStateMachine = robotStateMachine;
-    talonFXConfigs = new TalonFXConfiguration().withFeedback(new FeedbackConfigs().withSensorToMechanismRatio(0.6))
+    talonFXConfigs = new TalonFXConfiguration().withFeedback(new FeedbackConfigs().withSensorToMechanismRatio(FlywheelConstants.SENSOR_RATIO))
         .withMotorOutput(new MotorOutputConfigs().withInverted(InvertedValue.Clockwise_Positive));
 
     // // set slot 0 gains
-    // var slot0Configs = talonFXConfigs.Slot0;
-    // slot0Configs.kS = 0.3087; // Add 0.25 V output to overcome static friction
-    // slot0Configs.kV = 0.076456; // A velocity target of 1 rps results in 0.12 V
-    // output
-    // slot0Configs.kA = 0.010904; // An acceleration of 1 rps/s requires 0.01 V
-    // output
-    // slot0Configs.kP = 0.026467; // A position error of 2.5 rotations results in
-    // 12 V output
-    // slot0Configs.kI = 0; // no output for integrated error
-    // slot0Configs.kD = 0;
-
-    // set slot 0 gains
     var slot0Configs = talonFXConfigs.Slot0;
-    slot0Configs.kS = 0.28342; // Add 0.25 V output to overcome static friction
-    slot0Configs.kV = 0.075434; // A velocity target of 1 rps results in 0.12 V output
-    slot0Configs.kA = 0.0055825; // An acceleration of 1 rps/s requires 0.01 V output
-    slot0Configs.kP = 0.3; // A position error of 2.5 rotations results in 12 V output
-    slot0Configs.kI = 0; // no output for integrated error
-    slot0Configs.kD = 0.00005;
+    slot0Configs.kS = FlywheelConstants.slot0_kS; // Add 0.25 V output to overcome static friction
+    slot0Configs.kV = FlywheelConstants.slot0_kV; // A velocity target of 1 rps results in 0.12 V output
+    slot0Configs.kA = FlywheelConstants.slot0_kA; // An acceleration of 1 rps/s requires 0.01 V output
+    slot0Configs.kP = FlywheelConstants.slot0_kP; // A position error of 2.5 rotations results in 12 V output
+    slot0Configs.kI = FlywheelConstants.slot0_kI; // no output for integrated error
+    slot0Configs.kD = FlywheelConstants.slot0_kD;
 
     m_topMotor.getConfigurator().apply(talonFXConfigs);
     m_bottomMotor.getConfigurator().apply(talonFXConfigs);
-    m_bottomMotor.setControl(new Follower(MotorConstants.kShooterMotorTopID, MotorAlignmentValue.Aligned));
+    m_bottomMotor.setControl(new Follower(FlywheelConstants.kShooterMotorTopID, MotorAlignmentValue.Aligned));
   }
 
   @Override
@@ -188,11 +169,11 @@ public class Flywheel extends SubsystemBase {
 
   private void updateSpeedReadiness() {
     double speedError = Math.abs(reqSpeed - getSpeed());
-    if (speedError <= SPEED_TOLERANCE_RPS) {
+    if (speedError <= FlywheelConstants.SPEED_TOLERANCE_RPS) {
       if (speedWithinToleranceSince < 0) {
         speedWithinToleranceSince = Timer.getFPGATimestamp();
       }
-      speedStable = Timer.getFPGATimestamp() - speedWithinToleranceSince >= SPEED_STABLE_TIME_SECONDS;
+      speedStable = Timer.getFPGATimestamp() - speedWithinToleranceSince >= FlywheelConstants.SPEED_STABLE_TIME_SECONDS;
     } else {
       speedWithinToleranceSince = -1;
       speedStable = false;

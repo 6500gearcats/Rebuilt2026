@@ -11,6 +11,8 @@ public interface VisionIO {
     /** @return camera name for dashboards and logging. */
     public String getName();
 
+    boolean isConnected();
+
     /** @return true if the camera should be used for pose estimation. */
     public boolean forPoseEstimation();
 
