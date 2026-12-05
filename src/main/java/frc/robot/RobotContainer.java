@@ -106,6 +106,8 @@ public class RobotContainer {
 
                 SmartDashboard.putData("Auto Chooser", autoChooser);
                 CommandScheduler.getInstance().schedule(FollowPathCommand.warmupCommand());
+                
+                configureBindings();
 
                 robotStateMachine.bindDrivetrain(drivetrain);
                 setRobotOrientation();
