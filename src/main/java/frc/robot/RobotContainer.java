@@ -3,6 +3,7 @@ package frc.robot;
 import static edu.wpi.first.units.Units.MetersPerSecond;
 import static frc.robot.subsystems.DriveConstants.DRIVER_DEADBAND;
 import static frc.robot.subsystems.DriveConstants.MAX_ANGULAR_RATE;
+import static frc.robot.subsystems.DriveConstants.SNURBO_SCALE;
 import static frc.robot.subsystems.vision.VisionConstants.*;
 
 import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
@@ -36,7 +37,7 @@ public class RobotContainer {
     drivetrain.configureAutoBuilder(vision::getEstimatedPose, vision::resetVisionPose);
     drivetrain.registerTelemetry(new Telemetry(maxSpeed)::telemeterize);
     drivetrain.setDefaultCommand(drivetrain.applyRequest(() -> driverRequest(DriverStation.isTeleopEnabled(),
-        driver.getLeftY(), driver.getLeftX(), driver.getRightX(), maxSpeed, drive, idle)));
+        driver.getHID().getRightBumperButton(), driver.getLeftY(), driver.getLeftX(), driver.getRightX(), maxSpeed, drive, idle)));
     RobotModeTriggers.disabled().whileTrue(drivetrain.applyRequest(() -> idle).ignoringDisable(true));
     bindHeadingReset(driver, drivetrain.runOnce(this::resetHeading));
   }
@@ -49,14 +50,15 @@ public class RobotContainer {
     drivetrain.seedFieldCentric();
   }
 
-  static SwerveRequest driverRequest(boolean teleop, double forward, double strafe, double turn,
+  static SwerveRequest driverRequest(boolean teleop, boolean snurbo, double forward, double strafe, double turn,
       double maxSpeed, SwerveRequest.FieldCentric drive, SwerveRequest.Idle idle) {
     if (!teleop) {
       return idle;
     }
-    return drive.withVelocityX(MathUtil.applyDeadband(-forward, DRIVER_DEADBAND) * maxSpeed)
-        .withVelocityY(MathUtil.applyDeadband(-strafe, DRIVER_DEADBAND) * maxSpeed)
-        .withRotationalRate(MathUtil.applyDeadband(-turn, DRIVER_DEADBAND) * MAX_ANGULAR_RATE);
+    double scale = snurbo ? SNURBO_SCALE : 1.0;
+    return drive.withVelocityX(MathUtil.applyDeadband(-forward, DRIVER_DEADBAND) * maxSpeed * scale)
+        .withVelocityY(MathUtil.applyDeadband(-strafe, DRIVER_DEADBAND) * maxSpeed * scale)
+        .withRotationalRate(MathUtil.applyDeadband(-turn, DRIVER_DEADBAND) * MAX_ANGULAR_RATE * scale);
   }
 
   private static VisionIO[] createCameras() {

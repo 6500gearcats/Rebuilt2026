@@ -31,6 +31,20 @@ class BaselineTest {
         new Translation2d(-.3, .3), new Translation2d(-.3, -.3));
   }
 
+  @Test
+  void snurboScalesTranslationAndTurnOnlyWhileHeld() {
+    var drive = new SwerveRequest.FieldCentric();
+    var idle = new SwerveRequest.Idle();
+    for (boolean held : new boolean[] {false, true, false}) {
+      RobotContainer.driverRequest(true, held, -1, 1, -1, 4, drive, idle);
+      double scale = held ? 0.15 : 1;
+      assertEquals(4 * scale, drive.VelocityX, 1e-9);
+      assertEquals(-4 * scale, drive.VelocityY, 1e-9);
+      assertEquals(1.5 * Math.PI * scale, drive.RotationalRate, 1e-9);
+    }
+    assertSame(idle, RobotContainer.driverRequest(false, true, -1, 1, -1, 4, drive, idle));
+  }
+
   @BeforeAll
   static void initializeHal() {
     assertTrue(HAL.initialize(500, 0));
@@ -46,7 +60,7 @@ class BaselineTest {
         DriverStationSim.setEnabled(mode != 0);
         DriverStationSim.setAutonomous(mode == 1);
         DriverStationSim.notifyNewData();
-        var output = RobotContainer.driverRequest(DriverStation.isTeleopEnabled(),
+        var output = RobotContainer.driverRequest(DriverStation.isTeleopEnabled(), false,
             -1, 1, 0.05, 4, drive, idle);
         assertSame(mode == 2 ? drive : idle, output);
       }
